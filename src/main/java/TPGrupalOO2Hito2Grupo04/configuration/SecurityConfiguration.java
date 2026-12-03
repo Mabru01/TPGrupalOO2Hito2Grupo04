@@ -34,6 +34,7 @@ public class SecurityConfiguration {
 				.cors(AbstractHttpConfigurer::disable)
 				.authorizeHttpRequests(auth -> {
 					auth.requestMatchers("/css/*", "/imgs/*", "/js/*", "/vendor/bootstrap/css/*",
+							"/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**",
 							"/vendor/jquery/*", "/vendor/bootstrap/js/*", "/api/v1/**").permitAll();
 					// Página de inicio pública (el enunciado pide verla sin iniciar sesión)
 					auth.requestMatchers(
