@@ -1,6 +1,7 @@
 package TPGrupalOO2Hito2Grupo04.controllers.api;
 
 import TPGrupalOO2Hito2Grupo04.dtos.PuestoDesarmableDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.api.PuestoDesarmableResponseDTO;
 import TPGrupalOO2Hito2Grupo04.entities.PuestoDesarmable;
 import TPGrupalOO2Hito2Grupo04.services.IUnidadVentaService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -35,12 +36,12 @@ public class PuestoDesarmableRestController {
 
     @GetMapping("/buscar")
     @Operation(summary = "Filtrar Puestos Desarmables", description = "Filtra Puestos Desarmables nombre,tiempo de montaje y estado")
-    public ResponseEntity<List<PuestoDesarmable>> buscarPuestosDesarmables(
+    public ResponseEntity<List<PuestoDesarmableResponseDTO>> buscarPuestosDesarmables(
             @RequestParam(required = false) String nombreComercial,
             @RequestParam(required = false) Integer tiempoMontaje,
             @RequestParam(required = false) Boolean activa
     ) {
-        List<PuestoDesarmable> resultado = unidadVentaService.getAll().stream()
+        List<PuestoDesarmableResponseDTO> resultado = unidadVentaService.getAll().stream()
                 .filter(PuestoDesarmable.class::isInstance)
                 .map(PuestoDesarmable.class::cast)
                 .filter(pd -> activa == null || pd.isActiva() == activa)
@@ -48,6 +49,7 @@ public class PuestoDesarmableRestController {
                         (pd.getNombreComercial() != null &&
                                 pd.getNombreComercial().toLowerCase().contains(nombreComercial.trim().toLowerCase())))
                 .filter(pd -> tiempoMontaje == null || pd.getTiempoMontaje() <= tiempoMontaje)
+                .map(PuestoDesarmableResponseDTO::fromEntity)
                 .toList();
         return ResponseEntity.ok(resultado);
     }

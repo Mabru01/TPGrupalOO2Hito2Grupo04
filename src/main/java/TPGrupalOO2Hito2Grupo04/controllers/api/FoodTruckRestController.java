@@ -1,6 +1,7 @@
 package TPGrupalOO2Hito2Grupo04.controllers.api;
 
 import TPGrupalOO2Hito2Grupo04.dtos.FoodTruckDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.api.FoodTruckResponseDTO;
 import TPGrupalOO2Hito2Grupo04.entities.FoodTruck;
 import TPGrupalOO2Hito2Grupo04.services.IUnidadVentaService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -36,22 +37,23 @@ public class FoodTruckRestController {
 
     @GetMapping("/buscar")
     @Operation(summary = "Filtrar Food Trucks", description = "Filtra Food Trucks por nombre, patente y estado")
-    public ResponseEntity<List<FoodTruck>> buscarFoodTrucks(
+    public ResponseEntity<List<FoodTruckResponseDTO>> buscarFoodTrucks(
             @RequestParam(required = false) String nombreComercial,
             @RequestParam(required = false) String patente,
             @RequestParam(required = false) Boolean activa
     ) {
-        List<FoodTruck> resultado = unidadVentaService.getAll().stream()
+        List<FoodTruckResponseDTO> resultado = unidadVentaService.getAll().stream()
                 .filter(FoodTruck.class::isInstance)
                 .map(FoodTruck.class::cast)
                 .filter(ft -> nombreComercial == null || nombreComercial.isBlank() ||
-                        (ft.getNombreComercial() != null &&
-                                ft.getNombreComercial().toLowerCase().contains(nombreComercial.trim().toLowerCase())))
+                        (ft.getNombreComercial() != null && ft.getNombreComercial().toLowerCase().contains(nombreComercial.trim().toLowerCase())))
                 .filter(ft -> patente == null || patente.isBlank() ||
-                        (ft.getPatente() != null &&
-                                ft.getPatente().equalsIgnoreCase(patente.trim())))
+                        (ft.getPatente() != null && ft.getPatente().equalsIgnoreCase(patente.trim())))
                 .filter(ft -> activa == null || ft.isActiva() == activa)
+                .map(FoodTruckResponseDTO::fromEntity)
                 .toList();
+
         return ResponseEntity.ok(resultado);
     }
+
 }
