@@ -1,0 +1,54 @@
+package TPGrupalOO2Hito2Grupo04.controllers.api;
+
+import TPGrupalOO2Hito2Grupo04.dtos.PuestoDesarmableDTO;
+import TPGrupalOO2Hito2Grupo04.entities.PuestoDesarmable;
+import TPGrupalOO2Hito2Grupo04.services.IUnidadVentaService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/puestos-desarmables")
+@Tag(name = "Puestos Desarmables API", description = "Alta y consulta filtrada de Puestos Desarmables")
+public class PuestoDesarmableRestController {
+
+    private final IUnidadVentaService unidadVentaService;
+
+    public PuestoDesarmableRestController(IUnidadVentaService unidadVentaService) {
+        this.unidadVentaService = unidadVentaService;
+    }
+
+    @PostMapping
+    @Operation(summary = "Registrar Puesto Desarmable", description = "Crea un Puesto Desarmable a partir de PuestoDesarmableDTO")
+    public ResponseEntity<?> crearPuestoDesarmable(@RequestBody PuestoDesarmableDTO dto) {
+        try {
+            unidadVentaService.registrarUnidadVentaConResponsable(dto);
+            return ResponseEntity.status(HttpStatus.CREATED).body(dto);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/buscar")
+    @Operation(summary = "Filtrar Puestos Desarmables", description = "Filtra Puestos Desarmables nombre,tiempo de montaje y estado")
+    public ResponseEntity<List<PuestoDesarmable>> buscarPuestosDesarmables(
+            @RequestParam(required = false) String nombreComercial,
+            @RequestParam(required = false) Integer tiempoMontaje,
+            @RequestParam(required = false) Boolean activa
+    ) {
+        List<PuestoDesarmable> resultado = unidadVentaService.getAll().stream()
+                .filter(PuestoDesarmable.class::isInstance)
+                .map(PuestoDesarmable.class::cast)
+                .filter(pd -> activa == null || pd.isActiva() == activa)
+                .filter(pd -> nombreComercial == null || nombreComercial.isBlank() ||
+                        (pd.getNombreComercial() != null &&
+                                pd.getNombreComercial().toLowerCase().contains(nombreComercial.trim().toLowerCase())))
+                .filter(pd -> tiempoMontaje == null || pd.getTiempoMontaje() <= tiempoMontaje)
+                .toList();
+        return ResponseEntity.ok(resultado);
+    }
+}
