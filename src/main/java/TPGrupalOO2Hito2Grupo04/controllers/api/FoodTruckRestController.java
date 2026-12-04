@@ -1,7 +1,10 @@
 package TPGrupalOO2Hito2Grupo04.controllers.api;
 
 import TPGrupalOO2Hito2Grupo04.dtos.FoodTruckDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.PuestoDesarmableDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.api.FoodTruckCreateDTO;
 import TPGrupalOO2Hito2Grupo04.dtos.api.FoodTruckResponseDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.api.PuestoDesarmableCreateDTO;
 import TPGrupalOO2Hito2Grupo04.entities.FoodTruck;
 import TPGrupalOO2Hito2Grupo04.services.IUnidadVentaService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -26,10 +29,23 @@ public class FoodTruckRestController {
 
     @PostMapping
     @Operation(summary = "Registrar Food Truck", description = "Crea un Food Truck")
-    public ResponseEntity<?> crearFoodTruck(@RequestBody FoodTruckDTO dto) {
+    public ResponseEntity<?> crearFoodTruck(@RequestBody FoodTruckCreateDTO createDTO) {
         try {
+            FoodTruckDTO dto = new FoodTruckDTO(
+                    createDTO.getNombreComercial(),
+                    createDTO.getSuperficie(),
+                    null,
+                    true,
+                    createDTO.getEmailResponsable(),
+                    createDTO.getPasswordResponsable(),
+                    0L,
+                    createDTO.getPatente(),
+                    createDTO.isUsaLuz()
+            );
+
             unidadVentaService.registrarUnidadVentaConResponsable(dto);
-            return ResponseEntity.status(HttpStatus.CREATED).body(dto);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body("Food Truck '" + createDTO.getNombreComercial() + "' registrado correctamente en el festival activo.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }

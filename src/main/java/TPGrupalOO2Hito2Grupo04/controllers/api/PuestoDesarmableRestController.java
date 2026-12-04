@@ -1,6 +1,7 @@
 package TPGrupalOO2Hito2Grupo04.controllers.api;
 
 import TPGrupalOO2Hito2Grupo04.dtos.PuestoDesarmableDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.api.PuestoDesarmableCreateDTO;
 import TPGrupalOO2Hito2Grupo04.dtos.api.PuestoDesarmableResponseDTO;
 import TPGrupalOO2Hito2Grupo04.entities.PuestoDesarmable;
 import TPGrupalOO2Hito2Grupo04.services.IUnidadVentaService;
@@ -24,11 +25,24 @@ public class PuestoDesarmableRestController {
     }
 
     @PostMapping
-    @Operation(summary = "Registrar Puesto Desarmable", description = "Crea un Puesto Desarmable a partir de PuestoDesarmableDTO")
-    public ResponseEntity<?> crearPuestoDesarmable(@RequestBody PuestoDesarmableDTO dto) {
+    @Operation(summary = "Registrar Puesto Desarmable", description = "Crea un Puesto Desarmable")
+    public ResponseEntity<?> crearPuestoDesarmable(@RequestBody PuestoDesarmableCreateDTO createDTO) {
         try {
+            PuestoDesarmableDTO dto = new PuestoDesarmableDTO(
+                    createDTO.getNombreComercial(),
+                    createDTO.getSuperficie(),
+                    null,
+                    true,
+                    createDTO.getEmailResponsable(),
+                    createDTO.getPasswordResponsable(),
+                    0L,
+                    createDTO.getCantidad(),
+                    createDTO.getTiempoMontaje()
+            );
+
             unidadVentaService.registrarUnidadVentaConResponsable(dto);
-            return ResponseEntity.status(HttpStatus.CREATED).body(dto);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body("Puesto Desarmable '" + createDTO.getNombreComercial() + "' registrado correctamente en el festival activo.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
