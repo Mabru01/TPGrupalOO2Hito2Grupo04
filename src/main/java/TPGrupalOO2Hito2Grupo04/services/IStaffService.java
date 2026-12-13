@@ -3,12 +3,15 @@ import TPGrupalOO2Hito2Grupo04.dtos.StaffDTO;
 import TPGrupalOO2Hito2Grupo04.entities.Staff;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 
 public interface IStaffService {
 
     List<Staff> getAll();
+
+    List<Map<String, Object>> buscarStaff(Long dni, String nombre, String apellido);
 
     List<Staff> getAllByRolEmpleado();
 
