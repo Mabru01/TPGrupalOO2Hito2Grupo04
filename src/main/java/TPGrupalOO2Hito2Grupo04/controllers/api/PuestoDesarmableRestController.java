@@ -11,11 +11,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/puestos-desarmables")
-@Tag(name = "Puestos Desarmables API", description = "Alta y consulta filtrada de Puestos Desarmables")
+@Tag(name = "Puestos Desarmables API", description = "Alta y consulta de Puestos Desarmables del festival activo")
 public class PuestoDesarmableRestController {
 
     private final IUnidadVentaService unidadVentaService;
@@ -49,22 +50,34 @@ public class PuestoDesarmableRestController {
     }
 
     @GetMapping("/buscar")
-    @Operation(summary = "Filtrar Puestos Desarmables", description = "Puestos Desarmables por nombre,tiempo de montaje y estado")
+    @Operation(
+            summary = "Filtrar Puestos Desarmables del festival activo",
+            description = "Filtra Puestos Desarmables activos del festival vigente por nombre, tiempo de montaje y cantidad"
+    )
     public ResponseEntity<List<PuestoDesarmableResponseDTO>> buscarPuestosDesarmables(
             @RequestParam(required = false) String nombreComercial,
             @RequestParam(required = false) Integer tiempoMontaje,
-            @RequestParam(required = false) Boolean activa
+            @RequestParam(required = false) Integer cantidad
     ) {
+        LocalDate hoy = LocalDate.now();
+
         List<PuestoDesarmableResponseDTO> resultado = unidadVentaService.getAll().stream()
                 .filter(PuestoDesarmable.class::isInstance)
                 .map(PuestoDesarmable.class::cast)
-                .filter(pd -> activa == null || pd.isActiva() == activa)
+                .filter(pd -> pd.getFestival() != null
+                        && pd.getFestival().getFechaInicio() != null
+                        && pd.getFestival().getFechaFin() != null
+                        && !hoy.isBefore(pd.getFestival().getFechaInicio())
+                        && !hoy.isAfter(pd.getFestival().getFechaFin()))
+                .filter(PuestoDesarmable::isActiva)
+                .filter(pd -> cantidad == null || pd.getCantidad() == cantidad)
                 .filter(pd -> nombreComercial == null || nombreComercial.isBlank() ||
                         (pd.getNombreComercial() != null &&
                                 pd.getNombreComercial().toLowerCase().contains(nombreComercial.trim().toLowerCase())))
                 .filter(pd -> tiempoMontaje == null || pd.getTiempoMontaje() <= tiempoMontaje)
                 .map(PuestoDesarmableResponseDTO::fromEntity)
                 .toList();
+
         return ResponseEntity.ok(resultado);
     }
 }
