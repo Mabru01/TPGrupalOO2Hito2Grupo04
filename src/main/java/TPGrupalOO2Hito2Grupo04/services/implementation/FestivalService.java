@@ -14,7 +14,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import TPGrupalOO2Hito2Grupo04.dtos.FestivalDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.FestivalResponseDTO;
 import TPGrupalOO2Hito2Grupo04.entities.Costo;
+import TPGrupalOO2Hito2Grupo04.entities.EstadoFestival;
 import TPGrupalOO2Hito2Grupo04.entities.Festival;
 import TPGrupalOO2Hito2Grupo04.repositories.ICostoRepository;
 import TPGrupalOO2Hito2Grupo04.repositories.IFestivalRepository;
@@ -174,6 +176,46 @@ public class FestivalService implements IFestivalService {
         copiarCostos(dto, costo);
         costoRepository.save(costo);
         return festival;
+    }
+
+    // Nombre y temporada se filtran en la base; el estado depende de la fecha de hoy y se filtra acá
+    @Override
+    @Transactional(readOnly = true)
+    public List<FestivalResponseDTO> buscarFestivales(String nombre, String temporada, EstadoFestival estado) {
+        LocalDate hoy = LocalDate.now();
+        return festivalRepository.buscarConCostos(sinBlancos(nombre), sinBlancos(temporada)).stream()
+                .filter(festival -> estado == null || festival.calcularEstado(hoy) == estado)
+                .map(this::aRespuesta)
+                .toList();
+    }
+
+    @Override
+    public FestivalResponseDTO aRespuesta(Festival festival) {
+        FestivalResponseDTO dto = new FestivalResponseDTO();
+        dto.setIdFestival(festival.getIdFestival());
+        dto.setNombre(festival.getNombre());
+        dto.setTemporada(festival.getTemporada());
+        dto.setFechaInicio(festival.getFechaInicio());
+        dto.setFechaFin(festival.getFechaFin());
+        dto.setDuracionEnDias(festival.getDuracionEnDias());
+        dto.setEstado(festival.calcularEstado(LocalDate.now()));
+        Costo costo = festival.getCosto();
+        if (costo != null) {
+            dto.setCostoSuperficie(costo.getCostoSuperficie());
+            dto.setCostoMontaje(costo.getCostoMontaje());
+            dto.setPlusElectricidad(costo.getPlusElectricidad());
+            dto.setSueldoBase(costo.getSueldoBase());
+            dto.setAntiguedadPorAnio(costo.getAntiguedadPorAnio());
+            dto.setPlusCocinero(costo.getPlusCocinero());
+            dto.setPlusCocineroAyudante(costo.getPlusCocineroAyudante());
+            dto.setPlusLavaplatos(costo.getPlusLavaplatos());
+        }
+        return dto;
+    }
+
+    // Un filtro vacío se trata como si no se hubiera mandado
+    private String sinBlancos(String filtro) {
+        return filtro == null || filtro.isBlank() ? null : filtro.trim();
     }
 
     private Festival traerFestival(long idFestival) {

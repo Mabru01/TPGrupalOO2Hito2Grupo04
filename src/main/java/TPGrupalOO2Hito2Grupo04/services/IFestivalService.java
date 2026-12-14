@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import TPGrupalOO2Hito2Grupo04.dtos.FestivalDTO;
+import TPGrupalOO2Hito2Grupo04.dtos.FestivalResponseDTO;
+import TPGrupalOO2Hito2Grupo04.entities.EstadoFestival;
 import TPGrupalOO2Hito2Grupo04.entities.Festival;
 
 public interface IFestivalService {
@@ -33,4 +35,10 @@ public interface IFestivalService {
     Festival modificarFestival(long idFestival, FestivalDTO festivalDTO);
 
     boolean remove(long id);
+
+    // API REST: festivales filtrados por nombre, temporada y estado (los filtros en null no se aplican)
+    List<FestivalResponseDTO> buscarFestivales(String nombre, String temporada, EstadoFestival estado);
+
+    // API REST: datos del festival, su estado y sus costos para devolver como JSON
+    FestivalResponseDTO aRespuesta(Festival festival);
 }
