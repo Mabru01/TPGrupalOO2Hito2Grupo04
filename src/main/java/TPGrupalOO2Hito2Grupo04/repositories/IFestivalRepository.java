@@ -46,4 +46,11 @@ public interface IFestivalRepository extends JpaRepository<Festival, Serializabl
 
     // El último festival cargado, para sugerir sus costos en el alta
     public abstract Optional<Festival> findFirstByOrderByFechaInicioDesc();
+
+    // API REST: festivales con sus costos, filtrando por parte del nombre y por temporada (null = sin filtro)
+    @Query("SELECT f FROM Festival f LEFT JOIN FETCH f.costo "
+            + "WHERE (:nombre IS NULL OR LOWER(f.nombre) LIKE LOWER(CONCAT('%', :nombre, '%'))) "
+            + "AND (:temporada IS NULL OR LOWER(f.temporada) = LOWER(:temporada)) "
+            + "ORDER BY f.fechaInicio")
+    public abstract List<Festival> buscarConCostos(@Param("nombre") String nombre, @Param("temporada") String temporada);
 }

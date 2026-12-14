@@ -73,6 +73,13 @@ public class Festival {
         return fechaFin.isBefore(hoy);
     }
 
+    public EstadoFestival calcularEstado(LocalDate hoy) {
+        if (yaTermino(hoy)) {
+            return EstadoFestival.FINALIZADO;
+        }
+        return yaEmpezo(hoy) ? EstadoFestival.EN_CURSO : EstadoFestival.PROXIMO;
+    }
+
     // Hasta 15 días: 50%. De 16 a 30: 100%. Más de 30: (int(dias / 15) + 1) * 50%
     public BigDecimal calcularPorcentajeSueldo() {
         int dias = getDuracionEnDias();
