@@ -49,7 +49,7 @@ public class PuestoDesarmableRestController {
     }
 
     @GetMapping("/buscar")
-    @Operation(summary = "Filtrar Puestos Desarmables", description = "Filtra Puestos Desarmables nombre,tiempo de montaje y estado")
+    @Operation(summary = "Filtrar Puestos Desarmables", description = "Puestos Desarmables por nombre,tiempo de montaje y estado")
     public ResponseEntity<List<PuestoDesarmableResponseDTO>> buscarPuestosDesarmables(
             @RequestParam(required = false) String nombreComercial,
             @RequestParam(required = false) Integer tiempoMontaje,
