@@ -24,7 +24,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
-
+import io.swagger.v3.oas.annotations.Hidden;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -124,6 +124,7 @@ public class UnidadVentaController {
         return mAV;
     }
 
+    @Hidden
     @GetMapping("/simular-canon")
     @ResponseBody
     public double simularCanon(@RequestParam double superficie,
