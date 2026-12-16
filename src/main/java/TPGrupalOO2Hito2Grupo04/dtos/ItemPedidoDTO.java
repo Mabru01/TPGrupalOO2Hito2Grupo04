@@ -17,7 +17,7 @@ public class ItemPedidoDTO {
 
     private Long idPlato;
 
-    public ItemPedidoDTO(int cantidad, long idPedido, Long idPlato) {
+    public ItemPedidoDTO(int cantidad, Long idPedido, Long idPlato) {
         this.cantidad = cantidad;
         this.idPedido = idPedido;
         this.idPlato = idPlato;

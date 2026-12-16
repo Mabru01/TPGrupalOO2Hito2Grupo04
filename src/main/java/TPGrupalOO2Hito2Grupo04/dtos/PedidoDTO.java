@@ -19,12 +19,12 @@ public class PedidoDTO {
 
     private Long idUnidadVenta;
 
-    private boolean terminado;
+    private Boolean terminado;
 
     // Lista para recibir los ítems seleccionados
     private List<ItemPedidoDTO> items = new ArrayList<>();
 
-    public PedidoDTO(LocalDate fechaTransaccion, Long idUnidadVenta, boolean terminado) {
+    public PedidoDTO(LocalDate fechaTransaccion, Long idUnidadVenta, Boolean terminado) {
         this.fechaTransaccion = fechaTransaccion;
         this.idUnidadVenta = idUnidadVenta;
         this.terminado = terminado;
