@@ -4,6 +4,8 @@ import TPGrupalOO2Hito2Grupo04.dtos.CajeroDTO;
 import TPGrupalOO2Hito2Grupo04.dtos.CocineroDTO;
 import TPGrupalOO2Hito2Grupo04.entities.Staff;
 import TPGrupalOO2Hito2Grupo04.services.IStaffService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,6 +22,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/staff")
 @PreAuthorize("hasAnyAuthority('RESPONSABLE', 'ROLE_RESPONSABLE')")
+@Tag(name = "Staff API", description = "Alta y consulta del personal")
 public class StaffRestController {
 
     private final IStaffService staffService;
@@ -29,6 +32,10 @@ public class StaffRestController {
     }
 
     @GetMapping
+    @Operation(
+            summary = "Listar Staff con filtros",
+            description = "Devuelve la lista completa del personal. Permite filtrar opcionalmente por DNI, nombre y apellido; los filtros se pueden combinar."
+    )
     public List<Map<String, Object>> listarStaff(
             @RequestParam(required = false) Long dni,
             @RequestParam(required = false) String nombre,
@@ -37,6 +44,7 @@ public class StaffRestController {
     }
 
     @PostMapping("/cajeros")
+    @Operation(summary = "Registrar Cajero", description = "Registra un cajero con los datos enviados.")
     public ResponseEntity<Map<String, Object>> registrarCajero(@RequestBody CajeroDTO cajeroDTO) {
         try {
             Staff staffGuardado = staffService.registrarStaff(cajeroDTO);
@@ -48,6 +56,7 @@ public class StaffRestController {
     }
 
     @PostMapping("/cocineros")
+    @Operation(summary = "Registrar Cocinero", description = "Registra un cocinero con los datos enviados.")
     public ResponseEntity<Map<String, Object>> registrarCocinero(@RequestBody CocineroDTO cocineroDTO) {
         try {
             Staff staffGuardado = staffService.registrarStaff(cocineroDTO);
