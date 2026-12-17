@@ -3,6 +3,7 @@ package TPGrupalOO2Hito2Grupo04.dtos;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
@@ -11,6 +12,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 public class StaffDTO {
+    @Schema(hidden = true)
     private int idStaff;
 
     private long dni;
@@ -31,10 +33,12 @@ public class StaffDTO {
 
     private String emailStaff;
 
+    @Schema(hidden = true)
     private String passwordStaff;
 
     private Long idUnidadVenta;
 
+    @Schema(hidden = true)
     private Long idUsuario;
 
     public StaffDTO(long dni, String nombre, String apellido, LocalDate fechaNacimiento,
