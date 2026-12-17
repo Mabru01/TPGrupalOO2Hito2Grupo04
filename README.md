@@ -158,3 +158,15 @@ Los datos incluyen tres festivales: uno **en curso**, uno **próximo** y uno **f
 | Empleado | Ver su información, festival y unidad actual | Maximiliano |
 | Empleado | Sueldo y recibo en PDF | Nicolás |
 | Empleado | Cerrar caja (cajero) | Maximiliano |
+
+
+## ApiRest - Hito 3
+
+La documentación de los endpoints está en Swagger: http://localhost:8080/swagger-ui/index.html (iniciar sesión antes en el mismo navegador).
+
+| Integrante | Funcionalidad | Enlace |
+|---|---|---|
+| José Ignacio Aldonate | `FoodTruckRestController`, `PuestoDesarmableRestController` y `UnidadVentaRestController`: alta y consulta con filtros de food trucks, puestos desarmables y unidades de venta | [PR #39](https://github.com/Mabru01/TPGrupalOO2Hito2Grupo04/pull/39) |
+| Maximiliano Omar Bruni | `StaffRestController`: alta de cajeros y cocineros y consulta del personal con filtros | [PR #37](https://github.com/Mabru01/TPGrupalOO2Hito2Grupo04/pull/37) |
+| Rodrigo Gabriel Velazquez | `PedidoRestController`: alta de pedidos y consulta con filtros | [PR #40](https://github.com/Mabru01/TPGrupalOO2Hito2Grupo04/pull/40) |
+| Nicolás Alberto Zapata | `FestivalRestController`: alta de festivales con sus costos y consulta con filtros | [PR #38](https://github.com/Mabru01/TPGrupalOO2Hito2Grupo04/pull/38) |
